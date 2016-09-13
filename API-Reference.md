@@ -162,6 +162,64 @@ None
             destroyer.Delete()
     endFunction
 
+****
+#### <a name="Lilac_expect"></a>`expect`
+
+Defines a new expectation, comparing actual and expected values of any supported type.
+
+**Api version added**
+
+1 (Fallout 4 only)
+
+**Syntax**
+
+    function expect(var akActual, bool abCondition, int aiMatcher, var akExpected = None)
+
+**Parameters**
+
+-   akActual: The value under test.
+
+-   abCondition: The condition (to or notTo).
+
+-   aiMatcher: The matcher. See Notes for a list of valid matchers for this expectation.
+
+-   akExpected: The expected value.
+
+**Examples**
+
+    expect(MyArmor, to, beEqualTo, PowerArmor)
+    expect(5, to, beEqualTo, 5)
+    expect(5, notTo, beEqualTo, 1.4)
+    expect(True, to, beTruthy)
+    expect(0, to, beFalsy)
+    expect("Preston", to, beEqualTo, "Preston")
+
+**Notes**
+
+This is a type-independent version of the individual expect* functions and can be used in place of them.
+
+You must use a valid matcher for the type of Actual and Expected. For instance, you cannot check if a Form is "less than" another Form.
+
+The Actual and Expected must be of the exact same supported type (Form, ObjectReference, Int, Float, Bool, or String).
+
+Valid matchers for this expectation (depending on type):
+
+-   beEqualTo
+
+-   beLessThan
+
+-   beLessThanOrEqualTo
+
+-   beGreaterThan
+
+-   beGreaterThanOrEqualTo
+
+-   beTruthy
+
+-   beFalsy
+
+-   beNone
+
 ***
 #### <a name="Lilac_expectForm"></a>`expectForm`
 
