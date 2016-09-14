@@ -202,6 +202,8 @@ You must use a valid matcher for the type of Actual and Expected. For instance, 
 
 The Actual and Expected must be of the exact same supported type (Form, ObjectReference, Int, Float, Bool, or String).
 
+Using 'beTruthy', 'beFalsy', or 'beNone' matcher and not supplying akExpected can produce a (harmless) Papyrus error (`warning: Passing NONE to non-object argument 4`). If this becomes an issue, use 'to beEqualTo true', or similar, instead.
+
 Valid matchers for this expectation (depending on type):
 
 -   beEqualTo
