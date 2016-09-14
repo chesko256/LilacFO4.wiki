@@ -10,7 +10,7 @@ It is currently available for Fallout 4 and [Skyrim](https://github.com/chesko25
 
 ### Differences between Skyrim and Fallout 4
 ****
-#### `expect()` and Typing
+### `expect()` and Typing
 The primary difference between Lilac for Skyrim and Lilac for Fallout 4 is that the `expect()` function in Fallout 4 is dynamically typed.
 
 Instead of this:
@@ -31,7 +31,7 @@ You can do this:
     expect(is_enabled, to, beTruthy)
     expect(person_name, to, beEqualTo, "Bob")
 
-#### Test Suite and Case Function Type
+### Test Suite and Case Function Type
 
 The Papyrus compiler for Fallout 4 is more strict than Skyrim when it comes to the return type of functions (and actually returning that type), and where you can use them.
 
@@ -65,6 +65,15 @@ To fix this, simply make sure that your test suite and case functions have boole
 
     bool function LilacTesting_TestCase1()
         debug.trace(createLilacDebugMessage(INFO, "Ran test case 1"))
-        expect(true, to, beTruthy)
+        expect(true, to, beEqualTo, true)
         return true
     endFunction
+
+### `expect()` and `beTruthy`, `beFalsy`, and `beNone`
+
+Using the new, generic `expect()` function in conjunction with the `beTruthy`, `beFalsy`, or `beNone` matchers (and thereby not supplying an Expected argument) can produce a harmless, but still annoying, run-time log error that looks like this:
+
+    [09/14/2016 - 08:13:40AM] warning: Passing NONE to non-object argument 4.
+
+If this affects you, to avoid this error, simply avoid using these matchers by writing your expectations as `expect(true, to, beEqualTo, true)`, or similar, instead.
+
