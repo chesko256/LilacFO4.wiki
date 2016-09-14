@@ -9,7 +9,8 @@ Lilac does not require any external dependencies.
 It is currently available for Fallout 4 and [Skyrim](https://github.com/chesko256/Lilac).
 
 ### Differences between Skyrim and Fallout 4
-
+****
+#### `expect()` and Typing
 The primary difference between Lilac for Skyrim and Lilac for Fallout 4 is that the `expect()` function in Fallout 4 is dynamically typed.
 
 Instead of this:
@@ -29,3 +30,39 @@ You can do this:
     expect(y, to, beGreaterThan, 7.0)
     expect(is_enabled, to, beTruthy)
     expect(person_name, to, beEqualTo, "Bob")
+
+#### Test Suite and Case Function Type
+
+The Papyrus compiler for Fallout 4 is more strict than Skyrim when it comes to using functions as the parameter of other functions when the passed-in function's return type doesn't match the type of the parameter.
+
+To illustrate, this will compile in Skyrim's compiler:
+
+    function TestSuites()
+        describe("Testing Suite", LilacTesting_TestSuite())
+    endFunction
+
+    function LilacTesting_TestSuite()
+        it("should run a test case", LilacTesting_TestCase1())
+    endFunction
+
+    function LilacTesting_TestCase1()
+        debug.trace(createLilacDebugMessage(INFO, "Ran test case 1"))
+        expect(true, to, beTruthy)
+    endFunction
+
+...but it will not for Fallout 4's. The reason is because the TestCases parameter (for `describe()`) and the TestSteps parameter (for `it()`) are of **boolean** type, but these functions all return "void".
+
+To fix this, simply make sure that your test suite and case functions have boolean return types:
+
+    function TestSuites()
+        describe("Testing Suite", LilacTesting_TestSuite())
+    endFunction
+
+    bool function LilacTesting_TestSuite()
+        it("should run a test case", LilacTesting_TestCase1())
+    endFunction
+
+    bool function LilacTesting_TestCase1()
+        debug.trace(createLilacDebugMessage(INFO, "Ran test case 1"))
+        expect(true, to, beTruthy)
+    endFunction
