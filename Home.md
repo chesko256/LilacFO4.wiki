@@ -33,7 +33,7 @@ You can do this:
 
 #### Test Suite and Case Function Type
 
-The Papyrus compiler for Fallout 4 is more strict than Skyrim when it comes to the return type of functions, and where you can use them.
+The Papyrus compiler for Fallout 4 is more strict than Skyrim when it comes to the return type of functions (and actually returning that type), and where you can use them.
 
 To illustrate, this will compile in Skyrim's compiler:
 
@@ -52,7 +52,7 @@ To illustrate, this will compile in Skyrim's compiler:
 
 ...but it will not for Fallout 4's. The reason is because the TestCases parameter (for `describe()`) and the TestSteps parameter (for `it()`) are of **boolean** type, but these functions all have no return type ("void").
 
-To fix this, simply make sure that your test suite and case functions have boolean return types:
+To fix this, simply make sure that your test suite and case functions have boolean return types and return something (true or false, doesn't matter) in order to avoid compilation errors and run-time warnings:
 
     function TestSuites()
         describe("Testing Suite", LilacTesting_TestSuite())
@@ -60,9 +60,11 @@ To fix this, simply make sure that your test suite and case functions have boole
 
     bool function LilacTesting_TestSuite()
         it("should run a test case", LilacTesting_TestCase1())
+        return true
     endFunction
 
     bool function LilacTesting_TestCase1()
         debug.trace(createLilacDebugMessage(INFO, "Ran test case 1"))
         expect(true, to, beTruthy)
+        return true
     endFunction
