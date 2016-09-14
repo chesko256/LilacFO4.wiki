@@ -33,7 +33,7 @@ You can do this:
 
 #### Test Suite and Case Function Type
 
-The Papyrus compiler for Fallout 4 is more strict than Skyrim when it comes to using functions as the parameter of other functions when the passed-in function's return type doesn't match the type of the parameter.
+The Papyrus compiler for Fallout 4 is more strict than Skyrim when it comes to the return type of functions, and where you can use them.
 
 To illustrate, this will compile in Skyrim's compiler:
 
@@ -47,10 +47,10 @@ To illustrate, this will compile in Skyrim's compiler:
 
     function LilacTesting_TestCase1()
         debug.trace(createLilacDebugMessage(INFO, "Ran test case 1"))
-        expect(true, to, beTruthy)
+        expectBool(true, to, beTruthy)
     endFunction
 
-...but it will not for Fallout 4's. The reason is because the TestCases parameter (for `describe()`) and the TestSteps parameter (for `it()`) are of **boolean** type, but these functions all return "void".
+...but it will not for Fallout 4's. The reason is because the TestCases parameter (for `describe()`) and the TestSteps parameter (for `it()`) are of **boolean** type, but these functions all have no return type ("void").
 
 To fix this, simply make sure that your test suite and case functions have boolean return types:
 
