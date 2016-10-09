@@ -58,14 +58,20 @@ To fix this, simply make sure that your test suite and case functions have boole
         describe("Testing Suite", LilacTesting_TestSuite())
     endFunction
 
+    ; Now has Bool return type
     bool function LilacTesting_TestSuite()
         it("should run a test case", LilacTesting_TestCase1())
+
+        ; return required by compiler - has no function
         return true
     endFunction
 
+    ; Now has Bool return type
     bool function LilacTesting_TestCase1()
         debug.trace(createLilacDebugMessage(INFO, "Ran test case 1"))
         expect(true, to, beEqualTo, true)
+
+        ; return required by compiler - has no function
         return true
     endFunction
 
