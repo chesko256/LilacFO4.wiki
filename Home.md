@@ -31,6 +31,8 @@ You can do this:
     expect(is_enabled, to, beTruthy)
     expect(person_name, to, beEqualTo, "Bob")
 
+While more convenient, you don't have to use the dynamically typed `expect` function if you don't want to. You can still use the statically-typed `expect`s, like `expectForm` and `expectInt`.
+
 ### Test Suite and Case Function Type
 
 The Papyrus compiler for Fallout 4 is more strict than Skyrim when it comes to the return type of functions (and actually returning that type), and where you can use them.
