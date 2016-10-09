@@ -51,13 +51,6 @@ Defines and executes a test suite.
         return true
     endFunction
 
-    bool function myTestCase()
-        expect(true, to, beEqualTo, true)
-
-        ; return required by compiler - has no function
-        return true
-    endFunction
-
 **Notes**
 
 - Your test suite and case functions must return a boolean value (as shown in the example), or the Fallout 4 compiler will fail. The value doesn't matter. This is due to stricter typing requirements in Fallout 4's Papyrus compiler compared to Skyrim's.
@@ -82,10 +75,6 @@ Defines and executes a test case (spec).
 -   abTestSteps: A function that implements this suite's test steps.
 
 **Examples**
-
-    function TestSuites()
-        describe("A test suite", myTestSuite())
-    endFunction
 
     bool function myTestSuite()
         it("should test something", myTestCase())
