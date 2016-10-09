@@ -46,17 +46,21 @@ Defines and executes a test suite.
 
     bool function myTestSuite()
         it("should test something", myTestCase())
+
+        ; return required by compiler - has no function
         return true
     endFunction
 
     bool function myTestCase()
         expect(true, to, beEqualTo, true)
+
+        ; return required by compiler - has no function
         return true
     endFunction
 
 **Notes**
 
-- Your test suite function must return a boolean value (as shown in the example), or the Fallout 4 compiler will fail. The value doesn't matter. This is due to stricter typing requirements in Fallout 4's Papyrus compiler.
+- Your test suite and case functions must return a boolean value (as shown in the example), or the Fallout 4 compiler will fail. The value doesn't matter. This is due to stricter typing requirements in Fallout 4's Papyrus compiler compared to Skyrim's.
 
 ***
 #### <a name="Lilac_it"></a>`it`
@@ -85,17 +89,21 @@ Defines and executes a test case (spec).
 
     bool function myTestSuite()
         it("should test something", myTestCase())
+
+        ; return required by compiler - has no function
         return true
     endFunction
 
     bool function myTestCase()
         expect(true, to, beEqualTo, true)
+
+        ; return required by compiler - has no function
         return true
     endFunction
 
 **Notes**
 
-- Your test case function must return a boolean value (as shown in the example), or the Fallout 4 compiler will fail. The value doesn't matter. This is due to stricter typing requirements in Fallout 4's Papyrus compiler.
+- Your test suite and case functions must return a boolean value (as shown in the example), or the Fallout 4 compiler will fail. The value doesn't matter. This is due to stricter typing requirements in Fallout 4's Papyrus compiler compared to Skyrim's.
 
 ***
 #### <a name="Lilac_beforeAll"></a>`beforeAll`
